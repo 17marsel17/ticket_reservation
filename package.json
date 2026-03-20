@@ -1,0 +1,43 @@
+{
+  "name": "cadex-ticket-reservation",
+  "version": "1.0.0",
+  "description": "Ticket reservation API service with DDD architecture",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "db:migrate": "tsx src/infrastructure/database/postgres/migrate.ts",
+    "load:test": "k6 run tests/load/reserve.load-test.js",
+    "load:test:race": "k6 run tests/load/race-condition.load-test.js",
+    "load:test:bulk": "k6 run tests/load/bulk-reservation.load-test.js"
+  },
+  "keywords": [
+    "reservation",
+    "tickets",
+    "ddd",
+    "nodejs",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "pg": "^8.11.3",
+    "ioredis": "^5.3.2",
+    "uuid": "^9.0.1",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.10.5",
+    "@types/pg": "^8.10.9",
+    "@types/uuid": "^9.0.7",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.1.0"
+  }
+}
